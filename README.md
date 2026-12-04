@@ -3,7 +3,7 @@
 Công cụ **mã nguồn mở (MIT License)** tự động nhận diện vũ khí thời gian thực bằng AI **PaddleOCR v4 (ONNX Runtime CPU ngoại tuyến)** và đồng bộ mã trang bị (*loadout code*) cho **Delta Force** (*Warfare* & *Operations* — Garena / Level Infinite / Steam).
 
 - **Tác giả:** Anh Bảy Chọ / Tài Giáp
-- **Phiên bản hiện tại:** `v2.0.11-Beta`
+- **Phiên bản hiện tại:** `v2.0.11-Stable`
 - **Kho mã nguồn:** [TaiGiap/df-loadout-scanner](https://github.com/TaiGiap/df-loadout-scanner)
 
 ---
@@ -12,7 +12,7 @@ Công cụ **mã nguồn mở (MIT License)** tự động nhận diện vũ kh�
 
 ### 1. Tải về & Giải nén
 - Tải gói phát hành mới nhất tại [GitHub Releases](https://github.com/TaiGiap/df-loadout-scanner/releases/latest):
-  `DF-Loadout-Scanner-v2.0.11-Beta-Windows-x64.zip` (kèm tệp kiểm tra toàn vẹn `SHA256SUMS.txt`).
+  `DF-Loadout-Scanner-v2.0.11-Stable-Windows-x64.zip` (kèm tệp kiểm tra toàn vẹn `SHA256SUMS.txt`).
 - Giải nén **toàn bộ tệp trong gói** (`DF-Loadout-Scanner-Windows-x64.exe` và `onnxruntime.dll`) vào **cùng một thư mục**. Không cần cài thêm gói ngôn ngữ Windows OCR.
 
 ### 2. Thiết lập hệ thống & game
@@ -74,7 +74,8 @@ cargo build --release
 
 | Phiên bản | Điểm mới & Cải tiến chính |
 | :--- | :--- |
-| **v2.0.11-Beta (Mới nhất)** | Mở rộng kích thước khung xem trước ảnh Gunsmith lớn hơn nữa (`820px–980px`, tỷ lệ `0.82` chiều rộng / `0.85` chiều cao cửa sổ) và nâng giới hạn cache ảnh lên `1600x1000` để giữ độ nét cao; vẫn luôn đặt lệch hẳn bên trái hoặc bên phải nút con mắt (`gap 14px`, lề `20px`) không gây mất hover. |
+| **v2.0.11-Stable (Mới nhất)** | Phát hành bản ổn định **v2.0.11-Stable** (chuyển từ nhánh `-Beta` sang `-Stable`): đồng bộ bộ phân tích SemVer nhận diện hậu tố `-Stable` là bản chính thức (nâng cấp từ `-Beta` và bỏ qua pre-release), giữ nguyên toàn bộ cải tiến khung xem trước Gunsmith cỡ lớn (`820px–980px`, cache `1600x1000`), định vị không che nút con mắt và lọc ảnh sạch từ `fetch_builds.py`. |
+| **v2.0.11-Beta** | Mở rộng kích thước khung xem trước ảnh Gunsmith lớn hơn nữa (`820px–980px`, tỷ lệ `0.82` chiều rộng / `0.85` chiều cao cửa sổ) và nâng giới hạn cache ảnh lên `1600x1000` để giữ độ nét cao; vẫn luôn đặt lệch hẳn bên trái hoặc bên phải nút con mắt (`gap 14px`, lề `20px`) không gây mất hover. |
 | **v2.0.10-Beta** | Sửa lỗi khung xem trước ảnh nằm chồng lên nút con mắt gây mất hover: luôn đặt khung xem trước nằm hẳn bên trái hoặc bên phải nút con mắt (cách tối thiểu `14px`), tự chọn phía rộng hơn và thu gọn vừa không gian khả dụng trên cửa sổ nhỏ mà vẫn giữ đúng tỷ lệ gốc của ảnh. |
 | **v2.0.9-Beta** | Tăng đáng kể kích thước khung xem trước ảnh Gunsmith khi di chuột vào icon con mắt (`render_build_image_preview_popup` đạt chiều rộng `640px–780px` rõ nét, tự co giãn theo kích thước cửa sổ và giữ đúng tỷ lệ gốc của ảnh); nâng độ phân giải texture cache lên `1280x800` và tự động điều chỉnh vị trí popup chống tràn mép phải / mép dưới màn hình. |
 | **v2.0.8-Beta** | Sửa lỗi thẻ `#1` bị nở khung bất thường (cố định chiều cao hàng tiêu đề `26px`, đồng nhất kích thước nút `24px` và cắt gọn vùng nhãn trái); giải mã trực tiếp ảnh súng từ `deltaforcetools.gg` bằng cách tách URL gốc khỏi proxy `/_next/image` (trả về PNG/JPG/WebP gốc thay vì bị Next.js ép sang AVIF) và lọc bỏ tệp `.avif` thuần không hỗ trợ trên Windows CPU. |

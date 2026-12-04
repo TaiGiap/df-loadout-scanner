@@ -33,7 +33,7 @@ extern "system" {
 // Application & Author identity constants
 const AUTHOR_NAME: &str = "Anh Bảy Chọ / Tài Giáp";
 const APP_NAME: &str = "DF Loadout Scanner";
-const APP_VERSION: &str = "v2.0.11-Beta";
+const APP_VERSION: &str = "v2.0.11-Stable";
 
 // VietQR donation constants
 const DONATE_BANK_ID: &str = "TCB";
@@ -2172,7 +2172,15 @@ fn parse_semver(raw: &str) -> Option<ParsedSemVer> {
     let (core, prerelease) = match without_build.split_once('-') {
         Some((c, pre)) => {
             let pre_trimmed = pre.trim();
-            (c.trim(), if pre_trimmed.is_empty() { None } else { Some(pre_trimmed.to_string()) })
+            let is_stable_suffix = pre_trimmed.eq_ignore_ascii_case("stable");
+            (
+                c.trim(),
+                if pre_trimmed.is_empty() || is_stable_suffix {
+                    None
+                } else {
+                    Some(pre_trimmed.to_string())
+                },
+            )
         }
         None => (without_build, None),
     };
@@ -10165,6 +10173,13 @@ mod tests {
         assert!(is_newer_version("v2.1.0", "v2.0.1"));
         assert!(!is_newer_version("v2.0.1-beta", "v2.0.1"));
         assert!(!is_newer_version("invalid-tag", "v2.0.1-beta"));
+
+        // -Stable suffix is treated as a stable release (upgrades from -Beta, ignores future -Beta)
+        assert!(is_newer_version("v2.0.11-Stable", "v2.0.11-Beta"));
+        assert!(!is_newer_version("v2.0.11-Stable", "v2.0.11-Stable"));
+        assert!(!is_newer_version("v2.0.12-Beta", "v2.0.11-Stable"));
+        assert!(is_newer_version("v2.0.12-Stable", "v2.0.11-Stable"));
+        assert!(is_newer_version("v2.0.12", "v2.0.11-Stable"));
     }
 
     #[test]
